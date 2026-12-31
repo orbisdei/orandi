@@ -5,6 +5,8 @@ import tl from './lang/tl.js';
 import vi from './lang/vi.js';
 import nl from './lang/nl.js';
 import hr from './lang/hr.js';
+import hu from './lang/hu.js';
+import cs from './lang/cs.js';
 
 import flagUs from 'flag-icons/flags/4x3/us.svg';
 import flagVa from 'flag-icons/flags/4x3/va.svg';
@@ -19,13 +21,15 @@ import flagPh from 'flag-icons/flags/4x3/ph.svg';
 import flagVn from 'flag-icons/flags/4x3/vn.svg';
 import flagNl from 'flag-icons/flags/4x3/nl.svg';
 import flagHr from 'flag-icons/flags/4x3/hr.svg';
+import flagHu from 'flag-icons/flags/4x3/hu.svg';
+import flagCz from 'flag-icons/flags/4x3/cz.svg';
 
-const EXTRA = [id, tl, vi, nl, hr];
+const EXTRA = [id, tl, vi, nl, hr, hu, cs];
 
 export const FLAGS = {
   us: flagUs, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
   de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh, vn: flagVn,
-  nl: flagNl, hr: flagHr,
+  nl: flagNl, hr: flagHr, hu: flagHu, cz: flagCz,
 };
 
 export const PRAYERS = window.PRAYERS;
