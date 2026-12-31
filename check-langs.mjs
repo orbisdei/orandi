@@ -8,7 +8,7 @@ for (const f of await readdir('src/lang')) {
   for (const p of window.PRAYERS) {
     const lines = lang.verses[p.id];
     if (!lines) { console.log(`${lang.code}: ${p.id} not translated`); continue; }
-    if (lines.length !== p.verses.length || !lang.titles[p.id]) {
+    if (lines.length !== p.verses.length || !lang.titles[p.id] || lines.some((l) => typeof l !== 'string')) {
       console.error(`${lang.code}: ${p.id} has ${lines.length} lines, expected ${p.verses.length}`); bad++;
     }
   }

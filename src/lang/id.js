@@ -1,5 +1,5 @@
-// Bahasa Indonesia. Texts follow the wording used by the Indonesian Catholic Church
-// (Puji Syukur / Tata Perayaan Ekaristi). Each prayer has the same number of lines
+// Bahasa Indonesia. Mass texts checked against published Tata Perayaan Ekaristi texts;
+// devotional prayers follow the Puji Syukur wording. Each prayer has the same number of lines
 // as the other languages so the panes stay aligned.
 export default {
   code: 'id',
@@ -93,7 +93,7 @@ export default {
       'Ia pun disalibkan untuk kita, waktu Pontius Pilatus;',
       'Ia menderita sampai wafat dan dimakamkan.',
       'Pada hari ketiga Ia bangkit menurut Kitab Suci.',
-      'Ia naik ke surga, duduk di sebelah kanan Bapa.',
+      'Ia naik ke surga, duduk di sisi Bapa.',
       'Ia akan kembali dengan mulia, mengadili orang yang hidup dan yang mati;',
       'kerajaan-Nya takkan berakhir.',
       'Aku percaya akan Roh Kudus, Ia Tuhan yang menghidupkan;',

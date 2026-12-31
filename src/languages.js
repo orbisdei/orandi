@@ -1,6 +1,7 @@
 // Merges the extra language files into the base prayer data and exposes flags.
 import './prayer-data.js';
 import id from './lang/id.js';
+import tl from './lang/tl.js';
 
 import flagUs from 'flag-icons/flags/4x3/us.svg';
 import flagVa from 'flag-icons/flags/4x3/va.svg';
@@ -11,12 +12,13 @@ import flagDe from 'flag-icons/flags/4x3/de.svg';
 import flagPt from 'flag-icons/flags/4x3/pt.svg';
 import flagPl from 'flag-icons/flags/4x3/pl.svg';
 import flagId from 'flag-icons/flags/4x3/id.svg';
+import flagPh from 'flag-icons/flags/4x3/ph.svg';
 
-const EXTRA = [id];
+const EXTRA = [id, tl];
 
 export const FLAGS = {
   us: flagUs, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
-  de: flagDe, pt: flagPt, pl: flagPl, id: flagId,
+  de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh,
 };
 
 export const PRAYERS = window.PRAYERS;
