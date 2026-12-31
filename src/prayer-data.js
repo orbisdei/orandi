@@ -1,15 +1,26 @@
 // prayer-data.js — Catholic Orandi data
 // All translations are standard liturgical texts used at Mass and in official prayer books.
 
-window.LANG_NAMES = {
-  en: 'English', la: 'Latin', es: 'Español', fr: 'Français',
-  it: 'Italiano', de: 'Deutsch', pt: 'Português', pl: 'Polski'
+// Languages: native name, English name, and flag (ISO country code of the flag image).
+// Extra languages live in src/lang/*.js and are merged in by src/languages.js.
+window.LANGS = {
+  en: { name:'English',   en:'English',    flag:'us' },
+  la: { name:'Latina',    en:'Latin',      flag:'va' },
+  es: { name:'Español',   en:'Spanish',    flag:'es' },
+  fr: { name:'Français',  en:'French',     flag:'fr' },
+  it: { name:'Italiano',  en:'Italian',    flag:'it' },
+  de: { name:'Deutsch',   en:'German',     flag:'de' },
+  pt: { name:'Português', en:'Portuguese', flag:'pt' },
+  pl: { name:'Polski',    en:'Polish',     flag:'pl' },
 };
+
+// The people's prayers of the Mass, in the order they are said.
+window.MASS_ORDER = ['confiteor','kyrie','gloria','niceneCreed','sanctus','ourFather','agnus','notWorthy'];
 
 window.PRAYER_CATEGORIES = [
   { id: 'basic',     label: 'Basic Prayers',   prayers: ['ourFather','hailMary','gloryBe'] },
   { id: 'creed',     label: 'Creeds',           prayers: ['apostlesCreed','niceneCreed'] },
-  { id: 'mass',      label: 'Holy Mass',        prayers: ['confiteor','kyrie','gloria','sanctus','agnus'] },
+  { id: 'mass',      label: 'Holy Mass',        prayers: ['confiteor','kyrie','gloria','sanctus','agnus','notWorthy'] },
   { id: 'marian',   label: 'Marian Prayers',   prayers: ['salveRegina','reginaCaeli','memorare','subTuum'] },
   { id: 'devotional',label: 'Devotional',       prayers: ['animaChristi','angelus','actContrition'] },
 ];
@@ -203,6 +214,17 @@ window.PRAYERS = [
     { en:"have mercy on us.", la:"miserere nobis.", es:"ten piedad de nosotros.", fr:"prends pitié de nous.", it:"abbi pietà di noi.", de:"erbarme dich unser.", pt:"tende piedade de nós.", pl:"zmiłuj się nad nami." },
     { en:"Lamb of God, you take away the sins of the world,", la:"Agnus Dei, qui tollis peccata mundi,", es:"Cordero de Dios, que quitas el pecado del mundo,", fr:"Agneau de Dieu, qui enlèves le péché du monde,", it:"Agnello di Dio, che togli i peccati del mondo,", de:"Lamm Gottes, du nimmst hinweg die Sünde der Welt:", pt:"Cordeiro de Deus, que tirais os pecados do mundo,", pl:"Baranku Boży, który gładzisz grzechy świata," },
     { en:"grant us peace.", la:"dona nobis pacem.", es:"danos la paz.", fr:"donne-nous la paix.", it:"dona a noi la pace.", de:"gib uns deinen Frieden.", pt:"dai-nos a paz.", pl:"obdarz nas pokojem." },
+  ]
+},
+
+{
+  id: 'notWorthy',
+  title: { en:"Lord, I Am Not Worthy", la:"Domine, Non Sum Dignus", es:"Señor, No Soy Digno", fr:"Seigneur, Je Ne Suis Pas Digne", it:"O Signore, Non Sono Degno", de:"Herr, Ich Bin Nicht Würdig", pt:"Senhor, Eu Não Sou Digno", pl:"Panie, Nie Jestem Godzien" },
+  verses: [
+    { en:"Lord, I am not worthy", la:"Domine, non sum dignus,", es:"Señor, no soy digno", fr:"Seigneur, je ne suis pas digne", it:"O Signore, non sono degno", de:"Herr, ich bin nicht würdig,", pt:"Senhor, eu não sou digno", pl:"Panie, nie jestem godzien," },
+    { en:"that you should enter under my roof,", la:"ut intres sub tectum meum,", es:"de que entres en mi casa,", fr:"de te recevoir ;", it:"di partecipare alla tua mensa,", de:"dass du eingehst unter mein Dach,", pt:"de que entreis em minha morada,", pl:"abyś przyszedł do mnie," },
+    { en:"but only say the word", la:"sed tantum dic verbo,", es:"pero una palabra tuya", fr:"mais dis seulement une parole,", it:"ma di' soltanto una parola", de:"aber sprich nur ein Wort,", pt:"mas dizei uma palavra", pl:"ale powiedz tylko słowo," },
+    { en:"and my soul shall be healed.", la:"et sanabitur anima mea.", es:"bastará para sanarme.", fr:"et je serai guéri.", it:"e io sarò salvato.", de:"so wird meine Seele gesund.", pt:"e serei salvo.", pl:"a będzie uzdrowiona dusza moja." },
   ]
 },
 

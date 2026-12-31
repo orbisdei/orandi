@@ -16,8 +16,8 @@ await build({
   format: 'iife',
   target: ['chrome90', 'safari14'],
   jsx: 'transform',
-  loader: { '.js': 'jsx', '.woff2': 'file', '.woff': 'file' },
-  assetNames: 'fonts/[name]',
+  loader: { '.woff2': 'file', '.woff': 'file', '.svg': 'file' },
+  assetNames: 'assets/[name]-[hash]',
   define: { 'process.env.NODE_ENV': '"production"' },
   logLevel: 'info',
 });
@@ -40,6 +40,6 @@ const hash = createHash('sha256');
 for (const f of files) hash.update(f).update(await readFile(path.join(out, f)));
 const sw = (await readFile('sw.js', 'utf8'))
   .replace('__CACHE_VERSION__', hash.digest('hex').slice(0, 12))
-  .replace('__ASSETS__', JSON.stringify(['./', ...files.filter((f) => !f.endsWith('.woff') && f !== 'sw.js')], null, 2));
+  .replace('__ASSETS__', JSON.stringify(files.filter((f) => !f.endsWith('.woff') && f !== 'sw.js'), null, 2));
 await writeFile(path.join(out, 'sw.js'), sw);
 console.log(`Built ${files.length + 1} files into ${out}/`);

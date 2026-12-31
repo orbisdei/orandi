@@ -2,11 +2,11 @@
   "name": "Orandi",
   "short_name": "Orandi",
   "description": "Pray around the world",
-  "start_url": "/",
+  "start_url": "index.html",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#1a1208",
-  "theme_color": "#c9a84c",
+  "orientation": "any",
+  "background_color": "#5C1A2E",
+  "theme_color": "#5C1A2E",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -20,5 +20,7 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "scope": "./",
+  "id": "orandi"
 }

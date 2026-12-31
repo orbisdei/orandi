@@ -6,11 +6,18 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.ORANDI_KEYSTORE_B64 }}
+      ORANDI_KEYSTORE_PASSWORD: ${{ secrets.ORANDI_KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,11 +32,33 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync android
+      - name: Prepare signing key
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/orandi.keystore"
+          echo "ORANDI_KEYSTORE_FILE=$RUNNER_TEMP/orandi.keystore" >> "$GITHUB_ENV"
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease --no-daemon -PorandiVersionCode=${{ github.run_number }} -PorandiVersionName=1.0.${{ github.run_number }}
+      - name: Collect APK
+        run: |
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk orandi.apk
+          else
+            cp android/app/build/outputs/apk/release/app-release-unsigned.apk orandi-unsigned.apk
+          fi
+          ls -l orandi*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: orandi-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: orandi*.apk
           if-no-files-found: error
+      - name: Publish to the android-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --prerelease \
+            --title "Orandi for Android (latest build)" \
+            --notes "Built automatically from the repository. orandi.apk is the installable app." \
+            --target "$GITHUB_SHA"
+          gh release upload android-latest orandi*.apk --clobber
