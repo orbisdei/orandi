@@ -9,6 +9,7 @@ import hu from './lang/hu.js';
 import cs from './lang/cs.js';
 import sk from './lang/sk.js';
 import ro from './lang/ro.js';
+import sw from './lang/sw.js';
 
 import flagUs from 'flag-icons/flags/4x3/us.svg';
 import flagVa from 'flag-icons/flags/4x3/va.svg';
@@ -27,14 +28,15 @@ import flagHu from 'flag-icons/flags/4x3/hu.svg';
 import flagCz from 'flag-icons/flags/4x3/cz.svg';
 import flagSk from 'flag-icons/flags/4x3/sk.svg';
 import flagRo from 'flag-icons/flags/4x3/ro.svg';
+import flagTz from 'flag-icons/flags/4x3/tz.svg';
 
-const EXTRA = [id, tl, vi, nl, hr, hu, cs, sk, ro];
+const EXTRA = [id, tl, vi, nl, hr, hu, cs, sk, ro, sw];
 
 export const FLAGS = {
   us: flagUs, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
   de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh, vn: flagVn,
   nl: flagNl, hr: flagHr, hu: flagHu, cz: flagCz,
-  sk: flagSk, ro: flagRo,
+  sk: flagSk, ro: flagRo, tz: flagTz,
 };
 
 export const PRAYERS = window.PRAYERS;
