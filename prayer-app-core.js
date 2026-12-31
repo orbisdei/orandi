@@ -336,7 +336,14 @@ function PrayerApp({ isLandscape, width, height, onToggleOrientation, tweaks }) 
   const { theme, fontSize, leftLang, rightLang, showVerseNumbers, highlightActive } = tweaks;
   const t = THEMES[theme];
 
-  const [prayerId,        setPrayerId]        = React.useState('ourFather');
+  const [prayerId,        setPrayerIdRaw]     = React.useState(() => {
+    const saved = window.OrandiStorage ? window.OrandiStorage.loadSettings().prayerId : null;
+    return window.PRAYERS.some(p => p.id===saved) ? saved : 'ourFather';
+  });
+  const setPrayerId = id => {
+    setPrayerIdRaw(id);
+    if (window.OrandiStorage) window.OrandiStorage.saveSettings({ prayerId:id });
+  };
   const [showPrayerModal, setShowPrayerModal] = React.useState(false);
   const [showLangModal,   setShowLangModal]   = React.useState(null);
   const [showSettings,    setShowSettings]    = React.useState(false);
