@@ -2,6 +2,7 @@
 import './prayer-data.js';
 import id from './lang/id.js';
 import tl from './lang/tl.js';
+import vi from './lang/vi.js';
 
 import flagUs from 'flag-icons/flags/4x3/us.svg';
 import flagVa from 'flag-icons/flags/4x3/va.svg';
@@ -13,12 +14,13 @@ import flagPt from 'flag-icons/flags/4x3/pt.svg';
 import flagPl from 'flag-icons/flags/4x3/pl.svg';
 import flagId from 'flag-icons/flags/4x3/id.svg';
 import flagPh from 'flag-icons/flags/4x3/ph.svg';
+import flagVn from 'flag-icons/flags/4x3/vn.svg';
 
-const EXTRA = [id, tl];
+const EXTRA = [id, tl, vi];
 
 export const FLAGS = {
   us: flagUs, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
-  de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh,
+  de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh, vn: flagVn,
 };
 
 export const PRAYERS = window.PRAYERS;
@@ -30,7 +32,7 @@ export const LANGS = { ...window.LANGS };
 export const DEFAULT_FAVORITES = Object.keys(window.LANGS);
 
 for (const lang of EXTRA) {
-  LANGS[lang.code] = { name: lang.name, en: lang.en, flag: lang.flag };
+  LANGS[lang.code] = { name: lang.name, en: lang.en, flag: lang.flag, plainTitles: !!lang.plainTitles };
   for (const prayer of PRAYERS) {
     const lines = lang.verses[prayer.id];
     // Only attach a translation when it lines up with the other languages.

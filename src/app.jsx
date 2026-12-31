@@ -65,6 +65,8 @@ function titleLang(topLang, bottomLang) {
   return topLang;
 }
 const titleOf = (prayer, code) => prayer.title[code] || prayer.title.en;
+// The display font lacks some alphabets (Vietnamese); those titles use the text font.
+const titleFont = (prayer, code) => (prayer.title[code] && LANGS[code].plainTitles ? GARAMOND : CINZEL);
 
 // ═══════════════════════════════════════════════════════
 // BOTTOM SHEET
@@ -107,7 +109,7 @@ function PrayerSheet({ t, state, onPick, onClose }) {
       }}>
         {number != null && <span style={{ fontFamily:CINZEL, fontSize:13, color:t.accent, width:18, textAlign:'right', flexShrink:0 }}>{number}</span>}
         <span style={{ flex:1, minWidth:0 }}>
-          <span style={{ display:'block', fontFamily:CINZEL, fontSize:15, color:t.text, fontWeight: isCur ? 600 : 400 }}>{main}</span>
+          <span style={{ display:'block', fontFamily:titleFont(prayer, tLang), fontSize: LANGS[tLang].plainTitles ? 17 : 15, color:t.text, fontWeight: isCur ? 600 : 400 }}>{main}</span>
           {prayer.title.la !== main && <span style={{ display:'block', fontFamily:GARAMOND, fontSize:14, color:t.textMuted, fontStyle:'italic', marginTop:1 }}>{prayer.title.la}</span>}
         </span>
         {isCur && <span style={{ color:t.accent, fontSize:17 }}>✓</span>}
@@ -166,7 +168,7 @@ function LangSheet({ t, side, isLandscape, state, onPick, onToggleFavorite, onCl
         <button onClick={() => onPick(code)} style={{ ...btnReset, flex:1, minWidth:0, minHeight:52, padding:'6px 8px 6px 20px', display:'flex', alignItems:'center', gap:14, textAlign:'left' }}>
           <Flag code={code} size={30} />
           <span style={{ flex:1, minWidth:0 }}>
-            <span style={{ display:'block', fontFamily:CINZEL, fontSize:15, color:t.text, fontWeight: isCur ? 600 : 400 }}>{lang.name}</span>
+            <span style={{ display:'block', fontFamily: lang.plainTitles ? GARAMOND : CINZEL, fontSize: lang.plainTitles ? 18 : 15, color:t.text, fontWeight: isCur ? 600 : 400 }}>{lang.name}</span>
             {lang.en !== lang.name && <span style={{ display:'block', fontFamily:GARAMOND, fontSize:14, color:t.textMuted, fontStyle:'italic' }}>{lang.en}</span>}
           </span>
           {isCur && <span style={{ color:t.accent, fontSize:17 }}>✓</span>}
@@ -435,7 +437,7 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
           <button onClick={() => setOverlay({ type:'prayer' })} aria-label={`${titleOf(prayer, tLang)}. Choose a prayer`}
             style={{ ...btnReset, minWidth:0, minHeight:44, padding: inMass ? '0 4px' : '0 10px', display:'flex', alignItems:'center', gap:8, textAlign: inMass ? 'center' : 'left', flex: inMass ? 1 : '0 1 auto' }}>
             <span style={{ minWidth:0, flex: inMass ? 1 : '0 1 auto' }}>
-              <span style={{ display:'block', fontFamily:CINZEL, fontSize:15, fontWeight:600, letterSpacing:.5, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{titleOf(prayer, tLang)}</span>
+              <span style={{ display:'block', fontFamily:titleFont(prayer, tLang), fontSize: LANGS[tLang].plainTitles ? 18 : 15, fontWeight:600, letterSpacing:.5, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{titleOf(prayer, tLang)}</span>
               {inMass && <span style={{ display:'block', fontFamily:CINZEL, fontSize:10, letterSpacing:1.5, textTransform:'uppercase', opacity:.85 }}>Mass · {index + 1} of {sequence.length}</span>}
             </span>
             {!inMass && <span style={{ flexShrink:0, display:'flex' }}><IC.chevDown /></span>}

@@ -7,6 +7,7 @@ import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/600.css';
 import '@fontsource/eb-garamond/400.css';
 import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/600.css';
 import { loadSettings, saveSettings } from './storage.js';
 import { LANGS, PRAYERS, DEFAULT_FAVORITES } from './languages.js';
 import { PrayerApp, THEMES } from './app.jsx';
