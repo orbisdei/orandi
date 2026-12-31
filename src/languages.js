@@ -3,6 +3,7 @@ import './prayer-data.js';
 import id from './lang/id.js';
 import tl from './lang/tl.js';
 import vi from './lang/vi.js';
+import nl from './lang/nl.js';
 
 import flagUs from 'flag-icons/flags/4x3/us.svg';
 import flagVa from 'flag-icons/flags/4x3/va.svg';
@@ -15,12 +16,14 @@ import flagPl from 'flag-icons/flags/4x3/pl.svg';
 import flagId from 'flag-icons/flags/4x3/id.svg';
 import flagPh from 'flag-icons/flags/4x3/ph.svg';
 import flagVn from 'flag-icons/flags/4x3/vn.svg';
+import flagNl from 'flag-icons/flags/4x3/nl.svg';
 
-const EXTRA = [id, tl, vi];
+const EXTRA = [id, tl, vi, nl];
 
 export const FLAGS = {
   us: flagUs, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
   de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh, vn: flagVn,
+  nl: flagNl,
 };
 
 export const PRAYERS = window.PRAYERS;
