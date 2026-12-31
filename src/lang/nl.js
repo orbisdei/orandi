@@ -1,5 +1,6 @@
 // Nederlands. Mass texts follow the Dutch altar missal as printed by Dutch dioceses;
 // devotional prayers follow the Nationale Raad voor Liturgie (rkliturgie.nl).
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'nl',

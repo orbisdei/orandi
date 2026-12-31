@@ -1,5 +1,6 @@
 // Hrvatski. Mass texts follow the Croatian Order of Mass (Red mise) as published by
 // Croatian parishes; devotional prayers follow common Croatian prayer books (molitva.hr, HKM).
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'hr',

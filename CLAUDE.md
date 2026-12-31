@@ -49,6 +49,8 @@ Every push to `main` (or a `claude/**` branch) builds the APK on GitHub. The Cap
 
 Copy `src/lang/id.js`, translate every prayer with the same number of lines, then register the file and its flag in `src/languages.js`. Existing languages are favorites by default (`DEFAULT_FAVORITES`).
 
+Take prayer texts from published Catholic sources, never from memory, and record each source in `PRAYER_SOURCES.md`. Leave a prayer out if no text can be found; the app then shows the Latin.
+
 ## App name
 
 The app is called **Orandi** everywhere — in UI text, page titles, manifest, and documentation. Do not use "Prayer Translator" in any user-facing text.

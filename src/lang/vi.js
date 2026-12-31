@@ -1,5 +1,6 @@
 // Tiếng Việt. Mass texts follow the Vietnamese Order of Mass; devotional prayers follow
 // the traditional wording as published by Vatican News and Vietnamese parish prayer books.
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'vi',

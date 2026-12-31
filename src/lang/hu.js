@@ -1,6 +1,6 @@
 // Magyar. Mass texts follow the Hungarian Order of Mass published by the Hungarian Catholic
-// Church (katolikus.hu); devotional prayers follow katolikus.hu and the Magyar Katolikus Lexikon.
-// The act of contrition is the short traditional form, written from memory and not checked against a source.
+// Church (katolikus.hu); devotional prayers follow katolikus.hu, ppek.hu and the Magyar Katolikus Lexikon.
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'hu',
@@ -29,7 +29,7 @@ export default {
   },
   verses: {
     ourFather: [
-      'Miatyánk, aki a mennyekben vagy,',
+      'Mi Atyánk, aki a mennyekben vagy,',
       'szenteltessék meg a te neved,',
       'jöjjön el a te országod,',
       'legyen meg a te akaratod,',
@@ -52,12 +52,12 @@ export default {
       'Amen.',
     ],
     gloryBe: [
-      'Dicsőség az Atyának',
-      'és a Fiúnak',
+      'Dicsőség az Atyának,',
+      'a Fiúnak',
       'és a Szentléleknek,',
       'miképpen kezdetben,',
-      'most és mindenkor',
-      'és mindörökkön-örökké.',
+      'most',
+      'és mindörökké.',
       'Amen.',
     ],
     apostlesCreed: [
@@ -249,11 +249,11 @@ export default {
       'Teljes szívemből bánom',
       'minden bűnömet,',
       '',
-      'mert azokkal megbántottam Istent,',
-      'az én legjobb Atyámat.',
+      'mert azokkal a jó Istent',
+      'megbántottam.',
       'Erősen fogadom, hogy Isten segítségével',
-      'megjavulok, és a bűnt kerülöm.',
-      'Amen.',
+      'a jóra törekszem,',
+      'és a bűnt elkerülöm.',
     ],
   },
 };

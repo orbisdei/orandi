@@ -1,6 +1,6 @@
-// Čeština. Mass texts follow the Czech missal as published by the Olomouc archdiocese;
-// devotional prayers follow the Kancionál and Czech parish prayer pages. The act of contrition
-// is the form from the Czech rite of penance, written from memory and not checked against a source.
+// Čeština. Mass texts follow the Czech missal; devotional prayers follow the Kancionál and Czech
+// parish prayer pages; the act of contrition is the form in the Czech rite of penance.
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'cs',
@@ -246,14 +246,14 @@ export default {
       'Skrze Krista, našeho Pána. Amen.',
     ],
     actContrition: [
-      'Bože můj, celým srdcem lituji všeho zlého, co jsem udělal,',
-      'i dobrého, co jsem zanedbal.',
-      'Hříchem jsem urazil tebe,',
-      'který jsi nejvyšší dobro',
-      'a zasloužíš si, abych tě ze všeho nejvíce miloval.',
-      'Opravdu si umiňuji, že s pomocí tvé milosti budu činit pokání,',
-      'že už nechci hřešit a že se chci vyhýbat každé příležitosti k hříchu.',
-      'Smiluj se nade mnou pro utrpení našeho Spasitele Ježíše Krista.',
+      'Můj Bože, z celého srdce lituji,',
+      'že jsem jednal(a) špatně a že jsem neudělal(a), co jsem měl(a).',
+      'Je mi líto, že jsem hříchem urazil(a) tebe,',
+      'který jsi nejvýš dobrý a nade všechno láskyhodný.',
+      'Pevně si umiňuji, že budu s pomocí tvé milosti konat pokání,',
+      'že už nebudu hřešit',
+      'a že se budu vyhýbat příležitosti ke hříchu.',
+      'Smiluj se nade mnou, Bože, pro umučení a kříž našeho Spasitele, Ježíše Krista.',
     ],
   },
 };
