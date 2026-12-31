@@ -52,14 +52,11 @@ Weak sources are marked; replace those texts if a better edition turns up.
 - Changed: Glory Be, Salve Regina, Regina Caeli, Memorare, Sub Tuum, Anima Christi, Angelus, Act of Contrition. Compendium, vaticannews.va
 
 ## Portuguese (pt)
-The wording was already mostly Brazilian, so it follows the Brazilian missal and spelling.
-- Matches: Hail Mary, Kyrie, Lord I am not worthy
-- Changed: Our Father, Apostles' Creed, Nicene Creed, Confiteor, Gloria, Sanctus, Agnus Dei. Missal Romano, 3rd edition for Brazil (2023): pocketterco.com.br, vempramissa.com.br, edicoescnbb.com.br, parish booklets citing Edições CNBB
-- Changed: Glory Be, Regina Caeli, Sub Tuum. vaticannews.va
-- Changed: Anima Christi. Compendium, in Brazilian spelling
-- Changed: Salve Regina, Memorare. acn.org.br, corpuschristisouthriver.org/br
-- Changed: Angelus. cristaocatolico.com.br; other Brazilian pages differ in small words. **Weak source**
-- Changed: Act of Contrition. arsenalcatolico.com.br. **Weak source**
+Portugal's texts, not Brazil's (John's choice, 2026-12-31). Spelling follows the current missal: "Vos" for the person
+addressed, "vossa" in lower case, and "Ámen" throughout, which the missal prints as "Amen".
+- Matches: Agnus Dei, Lord I am not worthy. Ordinário da Missa (2022), liturgia.pt/ordinario/ordinario.pdf
+- Changed: Our Father, Apostles' Creed, Nicene Creed, Confiteor, Kyrie, Gloria, Sanctus. Ordinário da Missa (2022), liturgia.pt
+- Changed: Hail Mary, Glory Be, Salve Regina, Regina Caeli, Memorare, Sub Tuum, Anima Christi, Angelus, Act of Contrition. Portuguese Compendium. The Act of Contrition is Portugal's usual one, not a translation of the Latin, so its lines match the other languages only loosely
 
 ## Polish (pl)
 - Matches: Hail Mary, Glory Be, Sanctus, Agnus Dei, Lord I am not worthy. Polish bishops' unified prayer texts (2020), Order of Mass at opoka.org.pl
