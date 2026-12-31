@@ -9,34 +9,47 @@ A prayer translation and exploration app. Deployed at https://orandi.netlify.app
 
 ```
 orandi/
-├── index.html                # Main entry point (iOS-framed layout)
-├── Orandi Android.html       # Android-specific layout
-├── Orandi iOS.html           # iOS-specific layout
-├── manifest.json             # PWA manifest
-├── sw.js                     # Service worker (offline support)
+├── src/
+│   ├── index.html        # Page shell (all addresses relative: the site is also served at orbisdei.org/pray)
+│   ├── main.jsx          # Entry: saved settings, rotation, status bar, back button
+│   ├── app.jsx           # UI: top bar, two synced panes, prayer / language sheets, settings
+│   ├── languages.js      # Merges src/lang/*.js into the prayer data; flag images
+│   ├── prayer-data.js    # Base prayers (en la es fr it de pt pl), categories, MASS_ORDER
+│   ├── lang/             # One file per added language (id.js, ...)
+│   └── storage.js        # localStorage key orandi.settings.v1
+├── build.mjs             # esbuild bundle into www/ and generates www/sw.js
+├── check-langs.mjs       # Build fails if a language file does not line up with the prayers
+├── sw.js                 # Service worker template (asset list filled in by build.mjs)
+├── manifest.json         # PWA manifest
 ├── icons/
-│   ├── icon-192.png
-│   └── icon-512.png
-├── android-frame.jsx         # Android device frame component
-├── ios-frame.jsx             # iOS device frame component
-├── tweaks-panel.jsx          # UI tweaks panel component
-├── prayer-app-core.js        # Core app logic (shared React components)
-├── prayer-data.js            # Prayer content and data
-├── deploy.ps1                # Deploy script (currently empty)
-└── CLAUDE.md                 # This file
+├── android/              # Capacitor Android project (appId app.orandi)
+├── capacitor.config.json
+├── netlify.toml          # Netlify runs `npm run build` and publishes www/
+└── .github/workflows/android.yml   # Builds the APK, publishes it to the android-latest release
 ```
 
-## Deploying
-
-Push to `main` — Netlify auto-deploys within ~30 seconds.
+## Building
 
 ```bash
-git add -A
-git commit -m "describe your change"
-git push
+npm install
+npm run build        # checks language files, then writes www/
 ```
 
-`deploy.ps1` exists but is currently empty. If you want a one-shot wrapper, add the commands above to it.
+There is no CDN at runtime: React, fonts and flags are bundled.
+
+## Deploying the web app
+
+Push to `main`. Netlify builds and publishes `www/`. orbisdei.org/pray proxies to the Netlify site, so never use an address that starts with `/`.
+
+## Android app
+
+Every push to `main` (or a `claude/**` branch) builds the APK on GitHub. The Capacitor CLI needs Node 24. The APK is signed when the repository secrets `ORANDI_KEYSTORE_B64` and `ORANDI_KEYSTORE_PASSWORD` exist; otherwise it is published unsigned and must be signed with the same key before installing. Never commit the keystore: the repository is public.
+
+## Adding a language
+
+Copy `src/lang/id.js`, translate every prayer with the same number of lines, then register the file and its flag in `src/languages.js`. Existing languages are favorites by default (`DEFAULT_FAVORITES`).
+
+Take prayer texts from published Catholic sources, never from memory, and record each source in `PRAYER_SOURCES.md`. Leave a prayer out if no text can be found; the app then shows the Latin.
 
 ## App name
 
@@ -44,17 +57,7 @@ The app is called **Orandi** everywhere — in UI text, page titles, manifest, a
 
 ## PWA setup
 
-This is a Progressive Web App. Users install it via:
-- **Android:** Chrome → three-dot menu → "Add to Home Screen"
-- **iPhone:** Safari → Share → "Add to Home Screen"
-
-The service worker (`sw.js`) caches core assets on first load for offline use. When adding new pages or assets, add them to the `ASSETS_TO_CACHE` array in `sw.js` and bump the cache version so clients pick up the change:
-
-```js
-const CACHE_NAME = 'prayer-translator-v1'; // bump this number on cache changes
-```
-
-Note: the cache key is still `prayer-translator-*` from before the rename. Renaming it is a one-liner but will invalidate existing clients' caches on next load — intended when you want that, otherwise leave as-is.
+Users install the web app with "Add to Home Screen". The service worker precaches the built files; its cache name is derived from their content, so nothing needs bumping by hand.
 
 ## Platform targets
 
@@ -65,4 +68,4 @@ Note: the cache key is still `prayer-translator-*` from before the rename. Renam
 
 - Originally built in Claude Design as "Prayer Translator" — renamed to Orandi.
 - Initial deploy 404'd because entry point was named `Prayer Translator.html` instead of `index.html`; fixed by renaming.
-- Service worker cache key (`prayer-translator-v1`) still reflects the old name.
+- 2026-12: rebuilt as a bundled app with one slim top bar, saved settings, flags, favorite languages, Order of Mass, and a Capacitor Android app.
