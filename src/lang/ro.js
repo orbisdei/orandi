@@ -1,7 +1,6 @@
-// Română (Roman Catholic wording). Mass texts follow the Order of Mass published by the
-// diocese of Iași (ercis.ro); devotional prayers follow the Romanian Compendium of the
-// Catechism on vatican.va. The Our Father, Hail Mary, Glory Be and Apostles' Creed are the
-// common Roman Catholic forms; the last three are written from memory.
+// Română (Roman Catholic wording). Mass texts and basic prayers follow the diocese of Iași
+// (ercis.ro); other devotional prayers follow the Romanian Compendium of the Catechism on vatican.va.
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'ro',
@@ -65,15 +64,15 @@ export default {
       'Cred în Dumnezeu, Tatăl atotputernicul,',
       'Creatorul cerului și al pământului.',
       'Și în Isus Cristos, Fiul său unic, Domnul nostru,',
-      'care a fost zămislit de la Duhul Sfânt,',
+      'care s-a zămislit de la Duhul Sfânt,',
       's-a născut din Maria Fecioară,',
       'a pătimit sub Ponțiu Pilat,',
-      'a fost răstignit, a murit și a fost îngropat;',
-      'a coborât în iad,',
+      's-a răstignit, a murit și s-a îngropat;',
+      's-a coborât în iad,',
       'a treia zi a înviat din morți;',
       's-a suit la ceruri,',
       'șade de-a dreapta lui Dumnezeu, Tatăl atotputernicul;',
-      'de unde va veni să judece pe cei vii și pe cei morți.',
+      'de unde are să vină să judece pe vii și pe morți.',
       'Cred în Duhul Sfânt,',
       'sfânta Biserică catolică,',
       'împărtășirea sfinților,',
@@ -191,7 +190,7 @@ export default {
       'Să ne rugăm: Dumnezeule, care ai binevoit să bucuri lumea prin învierea Fiului tău,',
       'Domnul nostru Isus Cristos,',
       'fă-ne, te rugăm, ca prin Născătoarea lui, Fecioara Maria,',
-      'să dobândim bucuria învierii.',
+      'să dobândim bucuria vieții veșnice.',
       'Prin Cristos, Domnul nostru. Amin.',
     ],
     memorare: [

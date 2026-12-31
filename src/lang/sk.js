@@ -1,7 +1,6 @@
-// Slovenčina. Mass texts follow the Slovak missal (liturgie.cz responses, Slovak bishops'
-// conference documents); the Angelus, Regina caeli and Sub tuum follow liturgia.kbs.sk and
-// Slovak parish pages. Salve Regina, Memorare, Anima Christi and the act of contrition are
-// written from memory of the Jednotný katolícky spevník wording and not checked against a source.
+// Slovenčina. Mass texts follow the Slovak missal (misal.kbs.sk); devotional prayers follow the
+// Slovak bishops' conference (liturgia.kbs.sk), the Jednotný katolícky spevník and Slovak parish prayer pages.
+// Sources: PRAYER_SOURCES.md.
 // Each prayer has the same number of lines as the other languages so the panes stay aligned.
 export default {
   code: 'sk',
@@ -22,7 +21,7 @@ export default {
     notWorthy: 'Pane, Nie Som Hoden',
     salveRegina: 'Zdravas, Kráľovná',
     reginaCaeli: 'Raduj Sa, Nebies Kráľovná',
-    memorare: 'Rozpomeň Sa',
+    memorare: 'Spomeň Si',
     subTuum: 'Pod Tvoju Ochranu',
     animaChristi: 'Duša Kristova',
     angelus: 'Anjel Pána',
@@ -39,7 +38,7 @@ export default {
       'a odpusť nám naše viny,',
       'ako i my odpúšťame svojim vinníkom,',
       'a neuveď nás do pokušenia,',
-      'ale zbav nás zlého.',
+      'ale zbav nás Zlého.',
       'Amen.',
     ],
     hailMary: [
@@ -170,16 +169,16 @@ export default {
       'a duša mi ozdravie.',
     ],
     salveRegina: [
-      'Zdravas, Kráľovná, Matka milosrdenstva;',
-      'život, sladkosť a nádej naša, zdravas.',
-      'K tebe voláme, vyhnaní synovia Evy.',
-      'K tebe vzdycháme, žalostiaci a plačúci',
-      'v tomto slzavom údolí.',
-      'A preto, Orodovnica naša,',
-      'obráť k nám svoje milosrdné oči.',
-      'A po tomto vyhnanstve',
-      'ukáž nám Ježiša, požehnaný plod života svojho.',
-      'Ó, milostivá, ó, láskavá, ó, presladká Panna Mária.',
+      'Zdravas’, Kráľovná, Matka milosrdenstva;',
+      'život náš i sladkosť a nádej naša, zdravas’.',
+      'K tebe voláme, hriešni synovia Evy,',
+      'v tomto sĺz údolí',
+      'stenajúci, plačúci.',
+      'A preto teda, Orodovnica naša,',
+      'obráť k nám tie svoje premilosrdné oči.',
+      'A nám Ježiša,',
+      'ktorý je požehnaný plod života tvojho, tam vo večnosti ukáž.',
+      'Ó, milostivá a nad všetky pobožná, ó, presladká Panna, Matka Božia, Mária.',
     ],
     reginaCaeli: [
       'Raduj sa, nebies Kráľovná, aleluja.',
@@ -195,14 +194,14 @@ export default {
       'Skrze Krista, nášho Pána. Amen.',
     ],
     memorare: [
-      'Rozpomeň sa, svätá Panna Mária,',
+      'Spomeň si, svätá Panna Mária,',
       'že nikdy nebolo počuť,',
-      'žeby bol niekto opustený,',
-      'kto sa utiekal pod tvoju ochranu',
-      'a teba o pomoc alebo príhovor žiadal.',
-      'Aj ja, touto dôverou povzbudený,',
-      'k tebe, Matka, Panna panien, sa ponáhľam,',
-      'k tebe prichádzam, pred tebou ako úbohý a kajúci hriešnik stojím.',
+      'že by bol niekto opustený,',
+      'kto sa utiekal pod tvoju ochranu,',
+      'teba prosil o pomoc a žiadal o tvoje orodovanie.',
+      'Povzbudený touto dôverou',
+      'aj ja sa utiekam k tebe, Matka, Panna panien;',
+      'k tebe prichádzam, pred tebou stojím ako úbohý a kajúci hriešnik.',
       'Matka večného Slova, neodmietni moje slová,',
       'ale ma milostivo vypočuj a vyslyš.',
       'Amen.',
@@ -221,11 +220,11 @@ export default {
       'Voda z boku Kristovho, obmy ma.',
       'Umučenie Kristovo, posilni ma.',
       'Ó, dobrý Ježišu, vyslyš ma.',
-      'Do svojich rán skry ma.',
+      'Do svojich svätých rán skry ma.',
       'Nedaj mi odlúčiť sa od teba.',
       'Pred zlým nepriateľom chráň ma.',
-      'V hodine mojej smrti povolaj ma',
-      'a dovoľ mi prísť k tebe,',
+      'V hodinu mojej smrti povolaj ma',
+      'a daj mi prísť k tebe,',
       'aby som ťa s tvojimi svätými chválil',
       'na veky vekov. Amen.',
     ],

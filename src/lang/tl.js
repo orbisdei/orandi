@@ -1,6 +1,6 @@
-// Tagalog (Filipino). Mass texts follow the Tagalog Order of Mass as published by
-// parishes and katolsk.no; devotional prayers follow the traditional wording.
-// Prayers without a verified text are left out and the app says so.
+// Tagalog (Filipino). Mass texts follow the Tagalog Order of Mass as published by parishes and
+// katolsk.no; devotional prayers follow published Philippine prayer texts.
+// Sources: PRAYER_SOURCES.md.
 // An empty line keeps the panes aligned where Tagalog has no matching phrase.
 export default {
   code: 'tl',
@@ -21,7 +21,11 @@ export default {
     notWorthy: 'Panginoon, Hindi Ako Karapat-dapat',
     salveRegina: 'Aba Po, Santa Mariang Hari',
     reginaCaeli: 'Reyna ng Langit',
+    memorare: 'Alalahanin Mo',
+    subTuum: 'Sa Iyong Tangkilik',
+    animaChristi: 'Kaluluwa ni Kristo',
     angelus: 'Orasyon',
+    actContrition: 'Pagsisisi',
   },
   verses: {
     ourFather: [
@@ -189,6 +193,41 @@ export default {
       'ay makamtan namin ang kaligayahan sa buhay na walang hanggan.',
       'Sa pamamagitan din ni Kristong Panginoon namin. Amen.',
     ],
+    memorare: [
+      'Alalahanin mo, oh lubhang mahabaging Birhen Maria,',
+      'na kailan ma’y di-narinig',
+      'na may dumulog sa iyong pag-aampon,',
+      'humingi ng iyong tulong at nagmamakaawa ng iyong saklolo,',
+      'na iyong pinabayaan.',
+      'Dala ng pag-asa na ito,',
+      'dumudulog ako sa iyo oh Birhen ng mga birhen, aking Ina,',
+      'sa iyo ako’y lumalapit, sa iyo ako’y humaharap na makasalanan at namimighati.',
+      'Oh Ina ng salitang nagkatawang tao, huwag mong siphayuin ang aking pagluhog,',
+      'ngunit, sa iyong habag, pakinggan at tugunin mo ako.',
+      'Amen.',
+    ],
+    subTuum: [
+      'Sa iyong tangkilik kami’y dumudulog,',
+      'O Banal na Ina ng Diyos,',
+      'huwag mo nawang siphayuhin ang aming mga dalangin sa aming pangangailangan',
+      'kundi bagkus iligtas mo kami sa lahat ng panganib,',
+      'o maluwalhati at pinagpalang Birhen.',
+    ],
+    animaChristi: [
+      'Kaluluwa ni Kristo, pakabanalin mo ako.',
+      'Katawan ni Kristo, iligtas mo ako.',
+      'Dugo ni Kristo, tigmakin mo ako.',
+      'Tubig mula sa tagiliran ni Kristo, hugasan mo ako.',
+      'Pagpapakasakit ni Kristo, patatagin mo ako.',
+      'Butihing Hesus, dinggin mo ako.',
+      'Sa loob ng mga sugat mo, ako’y itago mo.',
+      'Huwag mong ipahintulot na mawalay ako sa iyo.',
+      'Sa nagpapahamak na kaaway ako’y ipagsanggalang mo.',
+      'Sa sandali ng pagpanaw ako’y tawagin mo.',
+      'At iyong ipag-utos na lumapit ako sa iyo',
+      'upang kaisa ng iyong mga Banal ako’y makapagpuri sa iyo sa kalangitan',
+      'magpasawalang hanggan. Amen.',
+    ],
     angelus: [
       'V. Ang Anghel ng Panginoon ay nagbalita kay Santa Maria,',
       "R. at siya'y naglihi lalang ng Espiritu Santo.",
@@ -205,6 +244,16 @@ export default {
       'at yayamang dahil sa pamamalita ng anghel ay nakilala namin ang pagkakatawang-tao ni Hesukristong Anak mo,',
       'pakundangan sa mahal niyang pagpapakasakit at pagkamatay sa krus ay papakinabangin mo kami ng kanyang pagkabuhay na mag-uli sa kaluwalhatian sa langit.',
       'Alang-alang kay Hesukristong Panginoon namin. Amen.',
+    ],
+    actContrition: [
+      'O Diyos ko, ikinalulungkot ko nang buong puso ang pagkakasala ko sa iyo.',
+      'Kinasusuklaman ko ang lahat kong kasalanan,',
+      'dahil sa takot kong mawala sa akin ang Kaharian ng Langit at dahil sa takot ko sa hirap ng impyerno;',
+      'ngunit lalo pa naman dahil ang kasalanan ay nakasasakit sa loob mo, O Diyos ko,',
+      'na walang hanggan ang kabutihan at nararapat ibigin nang walang katapusan.',
+      'Nagtitika akong matibay at umaasa sa biyaya mo,',
+      'na ipagkukumpisal ko ang mga kasalanan ko, tutuparin ko ang mga parusang hatol,',
+      'at magbabagong-buhay na ako. Amen.',
     ],
   },
 };
