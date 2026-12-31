@@ -11,7 +11,7 @@ import sk from './lang/sk.js';
 import ro from './lang/ro.js';
 import sw from './lang/sw.js';
 
-import flagUs from 'flag-icons/flags/4x3/us.svg';
+import flagGb from 'flag-icons/flags/4x3/gb.svg';
 import flagVa from 'flag-icons/flags/4x3/va.svg';
 import flagEs from 'flag-icons/flags/4x3/es.svg';
 import flagFr from 'flag-icons/flags/4x3/fr.svg';
@@ -33,7 +33,7 @@ import flagTz from 'flag-icons/flags/4x3/tz.svg';
 const EXTRA = [id, tl, vi, nl, hr, hu, cs, sk, ro, sw];
 
 export const FLAGS = {
-  us: flagUs, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
+  gb: flagGb, va: flagVa, es: flagEs, fr: flagFr, it: flagIt,
   de: flagDe, pt: flagPt, pl: flagPl, id: flagId, ph: flagPh, vn: flagVn,
   nl: flagNl, hr: flagHr, hu: flagHu, cz: flagCz,
   sk: flagSk, ro: flagRo, tz: flagTz,

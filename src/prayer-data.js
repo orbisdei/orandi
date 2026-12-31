@@ -5,7 +5,7 @@
 // Languages: native name, English name, and flag (ISO country code of the flag image).
 // Extra languages live in src/lang/*.js and are merged in by src/languages.js.
 window.LANGS = {
-  en: { name:'English',   en:'English',    flag:'us' },
+  en: { name:'English',   en:'English',    flag:'gb' },
   la: { name:'Latina',    en:'Latin',      flag:'va' },
   es: { name:'Español',   en:'Spanish',    flag:'es' },
   fr: { name:'Français',  en:'French',     flag:'fr' },
