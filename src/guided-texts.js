@@ -172,7 +172,7 @@ export const GUIDED_TEXTS = {
       'ili itusaidie tusije tukakata tamaa hata mara moja, haidhuru tukumbane na majaribu makubwa kiasi gani, bali tuweze daima kuzielekea na kuzishika amri zako, kwa matumaini na kutimiza mapenzi yako matakatifu, ambayo ndiyo huruma yenyewe. Tunaomba hayo kwa njia ya Bwana wetu Yesu Kristu Mwanao, Mfalme wa Amani na Huruma, aishiye na kutawala nawe, na Roho Mtakatifu, kwa pamoja mkituonyesha huruma, daima na milele. Amina.'],
   },
   chapletTrust: {
-    en: ['Jesus, I trust in You.'], es: ['Jesús, en Ti confío.'], fr: ["Jésus, j'ai confiance en Toi."],
+    fr: ["Jésus, j'ai confiance en Toi."],
     it: ['Gesù, confido in Te.'], de: ['Jesus, ich vertraue auf Dich.'], pt: ['Jesus, eu confio em Vós.'],
     pl: ['Jezu, ufam Tobie.'], id: ['Yesus, Engkau andalanku.'], tl: ['O Hesus, Hari ng Awa, kami ay nananalig sa Iyo.'],
     vi: ['Lạy Chúa Giêsu, con tín thác nơi Chúa.'], nl: ['Jezus, ik vertrouw op U.'], hr: ['Isuse, uzdam se u tebe!'],
