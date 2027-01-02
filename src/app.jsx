@@ -2,6 +2,8 @@ import React from 'react';
 import {
   PRAYERS, PRAYER_CATEGORIES, MASS_ORDER, LANGS, FLAGS, prayerById, hasLang,
 } from './languages.js';
+import { GUIDE_LABELS, SET_LABELS, MYSTERY_SETS, todaysSet, guideTitle, setTitle } from './guides.js';
+import { GuideView } from './guide.jsx';
 
 // ═══════════════════════════════════════════════════════
 // THEMES
@@ -94,7 +96,7 @@ const sectionLabel = (t) => ({
 // ═══════════════════════════════════════════════════════
 // PRAYER PICKER — all prayers, or the Order of Mass
 // ═══════════════════════════════════════════════════════
-function PrayerSheet({ t, state, onPick, onClose }) {
+function PrayerSheet({ t, state, onPick, onGuide, onClose }) {
   const [tab, setTab] = React.useState(state.mode);
   const tLang = titleLang(state.topLang, state.bottomLang);
 
@@ -117,9 +119,38 @@ function PrayerSheet({ t, state, onPick, onClose }) {
     );
   };
 
+  // The Rosary and the Chaplet, prayed one bead at a time.
+  const today = todaysSet();
+  const guideRow = (guideId, setId) => {
+    const isCur = state.mode === 'guide' && state.guide.id === guideId && (guideId !== 'rosary' || state.guide.set === setId);
+    const main = guideId === 'rosary' ? setTitle(setId, tLang) : guideTitle(guideId, tLang);
+    const english = guideId === 'rosary' ? SET_LABELS[setId] : GUIDE_LABELS[guideId];
+    const sub = [english !== main ? english : null, guideId === 'rosary' && setId === today ? "Today's mysteries" : null].filter(Boolean).join(' · ');
+    return (
+      <button key={guideId + (setId || '')} onClick={() => onGuide(guideId, setId || state.guide.set)} style={{
+        ...btnReset, width:'100%', minHeight:52, padding:'7px 20px', textAlign:'left', display:'flex', alignItems:'center', gap:14,
+        background: isCur ? `${t.accent}22` : 'transparent', borderBottom:`1px solid ${t.rowBorder}`,
+      }}>
+        <span style={{ flex:1, minWidth:0 }}>
+          <span style={{ display:'block', fontFamily: LANGS[tLang].plainTitles ? GARAMOND : CINZEL, fontSize: LANGS[tLang].plainTitles ? 17 : 15, color:t.text, fontWeight: isCur ? 600 : 400 }}>{main}</span>
+          {sub && <span style={{ display:'block', fontFamily:GARAMOND, fontSize:14, color:t.textMuted, fontStyle:'italic', marginTop:1 }}>{sub}</span>}
+        </span>
+        {isCur && <span style={{ color:t.accent, fontSize:17 }}>✓</span>}
+      </button>
+    );
+  };
+  const guideRows = (
+    <>
+      <div style={sectionLabel(t)}>{GUIDE_LABELS.rosary}</div>
+      {[today, ...MYSTERY_SETS.filter((s) => s !== today)].map((s) => guideRow('rosary', s))}
+      <div style={sectionLabel(t)}>Chaplet</div>
+      {guideRow('chaplet')}
+    </>
+  );
+
   const tabBtn = (id, label) => (
     <button onClick={() => setTab(id)} aria-pressed={tab === id} style={{
-      ...btnReset, flex:1, minHeight:40, borderRadius:20, fontFamily:CINZEL, fontSize:12, letterSpacing:1,
+      ...btnReset, flex:1, minHeight:40, borderRadius:20, fontFamily:CINZEL, fontSize:11, letterSpacing:.3, whiteSpace:'nowrap', padding:'0 2px',
       background: tab === id ? t.accent : 'transparent', color: tab === id ? t.appBg : t.text, fontWeight:600,
     }}>{label}</button>
   );
@@ -129,9 +160,17 @@ function PrayerSheet({ t, state, onPick, onClose }) {
       <div style={{ display:'flex', gap:4, margin:'8px 16px 6px', padding:3, borderRadius:23, background:t.inputBg, flexShrink:0 }}>
         {tabBtn('all', 'All Prayers')}
         {tabBtn('mass', 'Order of Mass')}
+        {tabBtn('guide', 'Rosary')}
       </div>
     }>
-      {tab === 'mass' ? (
+      {tab === 'guide' ? (
+        <>
+          <div style={{ fontFamily:GARAMOND, fontSize:15, color:t.textMuted, fontStyle:'italic', padding:'8px 20px 2px' }}>
+            One bead at a time. A picture of the beads shows where you are; tap Continue after each prayer.
+          </div>
+          {guideRows}
+        </>
+      ) : tab === 'mass' ? (
         <>
           <div style={{ fontFamily:GARAMOND, fontSize:15, color:t.textMuted, fontStyle:'italic', padding:'8px 20px 10px' }}>
             The people's prayers of the Mass, in order. Swipe or use the arrows to move to the next one.
@@ -143,7 +182,7 @@ function PrayerSheet({ t, state, onPick, onClose }) {
           <div style={sectionLabel(t)}>{cat.label}</div>
           {cat.prayers.map((pid) => row(prayerById(pid), 'all'))}
         </div>
-      ))}
+      )).concat(<div key="guides">{guideRows}</div>)}
     </Sheet>
   );
 }
@@ -287,7 +326,7 @@ function Settings({ t, state, set, canLockRotation, onClose }) {
 // ═══════════════════════════════════════════════════════
 // SPLIT PRAYER VIEW — two scroll-synced panes with aligned lines
 // ═══════════════════════════════════════════════════════
-function SplitPrayerView({ t, prayer, state, isLandscape, next, onNext, onPrev }) {
+export function SplitPrayerView({ t, prayer, state, isLandscape, next, onNext, onPrev }) {
   const { topLang, bottomLang, fontSize, showVerseNumbers, highlightActive } = state;
   const aRef = React.useRef();
   const bRef = React.useRef();
@@ -344,12 +383,13 @@ function SplitPrayerView({ t, prayer, state, isLandscape, next, onNext, onPrev }
 
   const pane = (lang, ref, other, bg, isSecond) => {
     const missing = !hasLang(prayer, lang);
-    const shown = missing ? 'la' : lang;
+    // A few prayers have no Latin text: then fall back to English, or whatever exists.
+    const shown = missing ? (['la', 'en', ...Object.keys(prayer.title)].find((c) => hasLang(prayer, c)) || 'la') : lang;
     return (
       <div ref={ref} lang={shown} onScroll={() => sync(ref, other)} style={{ flex:1, minHeight:0, minWidth:0, overflowY:'auto', overflowX:'hidden', WebkitOverflowScrolling:'touch', background:bg }}>
         {missing && (
           <div style={{ padding:'8px 16px', fontFamily:GARAMOND, fontSize:14, fontStyle:'italic', color:t.textMuted, borderBottom:`1px solid ${t.rowBorder}` }}>
-            Not yet available in {LANGS[lang].en}. Showing Latin.
+            Not yet available in {LANGS[lang].en}. Showing {LANGS[shown].en}.
           </div>
         )}
         {prayer.verses.map((verse, i) => (
@@ -403,6 +443,8 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
   const prayer = prayerById(state.prayerId) || PRAYERS[0];
   const tLang = titleLang(state.topLang, state.bottomLang);
 
+  const inGuide = state.mode === 'guide';
+  const guide = state.guide;
   const inMass = state.mode === 'mass' && MASS_ORDER.includes(prayer.id);
   const sequence = inMass ? MASS_ORDER : PRAYERS.map((p) => p.id);
   const index = sequence.indexOf(prayer.id);
@@ -434,6 +476,16 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
       <div style={{ flex:1, minHeight:0, display:'flex', flexDirection:'column', paddingLeft:'var(--sal)', paddingRight:'var(--sar)' }}>
         <div style={{ height:barH, flexShrink:0, display:'flex', alignItems:'center', gap:2, padding:'0 2px 0 4px', color:t.headerText, borderBottom:`1px solid ${onHeaderLine}` }}>
           {inMass && arrow('prev', prevId)}
+          {inGuide ? (
+            <button onClick={() => setOverlay({ type:'prayer' })} aria-label={`${GUIDE_LABELS[guide.id]}. Choose a prayer`}
+              style={{ ...btnReset, minWidth:0, minHeight:44, padding:'0 10px', display:'flex', alignItems:'center', gap:8, textAlign:'left', flex:'0 1 auto' }}>
+              <span style={{ minWidth:0 }}>
+                <span style={{ display:'block', fontFamily: LANGS[tLang].plainTitles ? GARAMOND : CINZEL, fontSize: LANGS[tLang].plainTitles ? 18 : 15, fontWeight:600, letterSpacing:.5, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{guideTitle(guide.id, tLang)}</span>
+                {guide.id === 'rosary' && <span style={{ display:'block', fontFamily: LANGS[tLang].plainTitles ? GARAMOND : CINZEL, fontSize: LANGS[tLang].plainTitles ? 13 : 10, letterSpacing: LANGS[tLang].plainTitles ? 0 : 1.2, textTransform: LANGS[tLang].plainTitles ? 'none' : 'uppercase', opacity:.85, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{setTitle(guide.set, tLang)}</span>}
+              </span>
+              <span style={{ flexShrink:0, display:'flex' }}><IC.chevDown /></span>
+            </button>
+          ) : (
           <button onClick={() => setOverlay({ type:'prayer' })} aria-label={`${titleOf(prayer, tLang)}. Choose a prayer`}
             style={{ ...btnReset, minWidth:0, minHeight:44, padding: inMass ? '0 4px' : '0 10px', display:'flex', alignItems:'center', gap:8, textAlign: inMass ? 'center' : 'left', flex: inMass ? 1 : '0 1 auto' }}>
             <span style={{ minWidth:0, flex: inMass ? 1 : '0 1 auto' }}>
@@ -442,6 +494,7 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
             </span>
             {!inMass && <span style={{ flexShrink:0, display:'flex' }}><IC.chevDown /></span>}
           </button>
+          )}
           {inMass && arrow('next', nextId)}
           {!inMass && <div style={{ flex:1 }} />}
           <div style={{ display:'flex', alignItems:'center', height:36, borderRadius:18, background:onHeader, border:`1px solid ${onHeaderLine}`, flexShrink:0, marginLeft:4 }}>
@@ -458,15 +511,25 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
           </button>
         </div>
 
-        <SplitPrayerView t={t} prayer={prayer} state={state} isLandscape={isLandscape}
-          next={inMass && nextId ? titleOf(prayerById(nextId), tLang) : null}
-          onNext={() => go(nextId)} onPrev={() => go(prevId)} />
+        {inGuide ? (
+          <GuideView t={t} guide={guide} nameLang={tLang} isLandscape={isLandscape}
+            onStep={(step) => set({ guide: { ...guide, step } })}
+            onFinish={() => set({ guide: { ...guide, step: 0 } })}
+            renderText={(stepPrayer, onNext, onPrev) => (
+              <SplitPrayerView t={t} prayer={stepPrayer} state={state} isLandscape={isLandscape} next={null} onNext={onNext} onPrev={onPrev} />
+            )} />
+        ) : (
+          <SplitPrayerView t={t} prayer={prayer} state={state} isLandscape={isLandscape}
+            next={inMass && nextId ? titleOf(prayerById(nextId), tLang) : null}
+            onNext={() => go(nextId)} onPrev={() => go(prevId)} />
+        )}
       </div>
       <div style={{ height:'var(--sab)', flexShrink:0, background:t.paneB }} />
 
       {overlay?.type === 'prayer' && (
         <PrayerSheet t={t} state={state} onClose={() => setOverlay(null)}
-          onPick={(prayerId, mode) => { set({ prayerId, mode }); setOverlay(null); }} />
+          onPick={(prayerId, mode) => { set({ prayerId, mode }); setOverlay(null); }}
+          onGuide={(id, setId) => { set({ mode: 'guide', guide: { id, set: setId, step: 0 } }); setOverlay(null); }} />
       )}
       {overlay?.type === 'lang' && (
         <LangSheet t={t} side={overlay.side} isLandscape={isLandscape} state={state} onClose={() => setOverlay(null)}
