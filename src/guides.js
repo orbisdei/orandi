@@ -92,9 +92,10 @@ export function prayerForStep(step) {
 // ─── The steps ───
 // Bead names: cross; p1 (large), p2 p3 p4 (small), p5 (large) on the pendant; medal;
 // d{0-4}b{0-9} the fifty small beads; L1 to L4 the large beads between the decades.
-// A name with '|' is the chain between two beads.
+// The Glory Be and the Fatima Prayer have no bead of their own: they mark the next large bead (or the medal),
+// so the picture always points at a real bead.
 const largeBead = (d) => (d === 0 ? 'p5' : 'L' + d);
-const afterDecade = (d) => `d${d}b9|${d === 4 ? 'medal' : 'L' + (d + 1)}`;
+const afterDecade = (d) => (d === 4 ? 'medal' : 'L' + (d + 1));
 
 function rosarySteps(setId) {
   const s = [];
@@ -103,7 +104,7 @@ function rosarySteps(setId) {
   add('cross', 'prayer', 'apostlesCreed');
   add('p1', 'prayer', 'ourFather');
   for (let i = 0; i < 3; i++) add('p' + (i + 2), 'prayer', 'hailMary', { n: i + 1, of: 3 });
-  add('p4|p5', 'prayer', 'gloryBe');
+  add('p5', 'prayer', 'gloryBe');
   for (let d = 0; d < 5; d++) {
     const part = `Mystery ${d + 1} of 5`;
     s.push({ bead: largeBead(d), kind: 'mystery', set: setId, index: d, part });

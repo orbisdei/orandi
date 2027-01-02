@@ -18,20 +18,14 @@ export function Beads({ t, steps, index, lying }) {
   // The last step said on each bead tells whether the bead is behind us.
   const lastUse = React.useMemo(() => {
     const m = {};
-    steps.forEach((s, i) => { if (!s.bead.includes('|')) m[s.bead] = i; });
+    steps.forEach((s, i) => { m[s.bead] = i; });
     return m;
   }, [steps]);
 
   const current = steps[index].bead;
   const ending = index === steps.length - 1;
-  let spot;
-  if (current.includes('|')) {
-    const [a, b] = current.split('|').map((n) => beads[n]);
-    spot = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: 5.5, chain: true };
-  } else {
-    const b = beads[current];
-    spot = { x: b.x, y: b.y, r: b.size === 'small' ? 8 : b.size === 'large' ? 10 : 12.5 };
-  }
+  const here = beads[current];
+  const spot = { x: here.x, y: here.y, r: here.size === 'small' ? 8 : here.size === 'large' ? 10 : 12.5 };
 
   const done = (name) => lastUse[name] != null && (lastUse[name] < index || (ending && name !== 'cross'));
   const fillOf = (name) => (name === current ? t.accent : done(name) ? t.accent : t.paneA);
@@ -47,7 +41,7 @@ export function Beads({ t, steps, index, lying }) {
       <line x1={medal.x} y1={medal.y} x2={cross.x} y2={cross.y} stroke={t.divider} strokeWidth="1" />
 
       <circle cx={spot.x} cy={spot.y} r={spot.r + 4} fill={t.accent} opacity="0.28" />
-      <circle cx={spot.x} cy={spot.y} r={spot.r} fill={spot.chain ? t.accent : 'none'} stroke={t.accent} strokeWidth="1.8" />
+      <circle cx={spot.x} cy={spot.y} r={spot.r} fill="none" stroke={t.accent} strokeWidth="1.8" />
 
       {Object.entries(beads).map(([name, b]) => {
         if (b.size === 'cross') {
