@@ -168,12 +168,12 @@ const AROUND_LARGE = 1.7;
 const FROM_MEDAL = 2.2;
 
 export function beadLayout(lying) {
-  const W = lying ? 360 : 180;
-  const H = lying ? 104 : 290;
+  const W = lying ? 380 : 180; // room for the ring around the cross
+  const H = lying ? 104 : 304;
   const rx = lying ? 128 : 74;
-  const ry = lying ? 42 : 92;
+  const ry = lying ? 37 : 92;
   const cx = lying ? W - rx - 12 : W / 2;
-  const cy = lying ? H / 2 : ry + 12;
+  const cy = lying ? H / 2 : ry + 16;
   const startAngle = lying ? Math.PI : Math.PI / 2; // where the medal sits
 
   // Points along the ellipse at equal distances, so the beads are evenly spaced.
