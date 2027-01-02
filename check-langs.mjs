@@ -16,4 +16,16 @@ for (const f of await readdir('src/lang')) {
 for (const p of window.PRAYERS) for (const c of Object.keys(window.LANGS)) {
   if (!p.title[c] || p.verses.some((v) => typeof v[c] !== 'string')) { console.error(`${c}: ${p.id} incomplete`); bad++; }
 }
+// The guided Chaplet and Rosary: same number of lines in every language, five mysteries to a set.
+const { GUIDED_TEXTS, GUIDED_TITLES, MYSTERIES } = await import('./src/guided-texts.js');
+for (const [id, langs] of Object.entries(GUIDED_TEXTS)) {
+  const counts = new Set(Object.values(langs).map((l) => l.length));
+  if (counts.size !== 1) { console.error(`guided ${id}: line counts differ`); bad++; }
+}
+const all = Object.keys(GUIDED_TITLES.rosary).length;
+for (const [id, set] of Object.entries(MYSTERIES)) {
+  if (set.items.length !== 5 || [set.name, ...set.items].some((m) => Object.keys(m).length !== all)) {
+    console.error(`mysteries ${id}: incomplete`); bad++;
+  }
+}
 process.exit(bad ? 1 : 0);

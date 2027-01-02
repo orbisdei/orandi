@@ -136,3 +136,38 @@ addressed, "vossa" in lower case, and "Ámen" throughout, which the missal print
 - Changed: Anima Christi. Puji Syukur 212 (lagumisa.web.id) and the Compendium. It says "us", not "me", and has no line for "and bid me come to thee"
 - Changed: Sub Tuum. Compendium text as quoted on id.wikipedia.org; katedral-pwt.or.id agrees except for "Bunda Kristus"
 - Earlier check: the Mass texts. Published Tata Perayaan Ekaristi
+
+# Guided Chaplet and Rosary (`src/guided-texts.js`)
+
+Added from published sources on 2027-01-02, except where a line says otherwise. No native speaker has read them.
+A prayer missing in a language had no reliable published text; do not fill it in from memory.
+
+**Permission.** The Marian Fathers of the Immaculate Conception hold the copyright of the English and
+Spanish translations of the Divine Mercy Chaplet and require written permission for websites and apps
+(marian.org/house/copyright). Those two texts are therefore not in this public repository and must not go
+on the website. Their sources: vaticannews.va, thedivinemercy.org, usccb.org (English); vaticannews.va,
+ladivinamisericordia.org (Spanish).
+
+**Missing.** Chaplet opening prayer: la, de, pt, hr, hu, cs, sk, ro. "O Blood and Water": la. Closing prayer:
+la, de, hu, cs, ro. "Jesus, I trust in You": la. All four are optional parts of the Chaplet.
+
+- **en**: Rosary: Compendium. Fatima prayer: rosaryconfraternity.org (Dominicans)
+- **la**: Mysteries: Nationale Raad voor Liturgie (rkliturgie.nl). Closing prayer: Compendium. Fatima prayer: rosarycenter.org (Dominicans). Chaplet: preces-latinae.org, la.wikisource.org
+- **es**: Rosary: Compendium. Fatima prayer: Shrine of Fatima (fatima.pt)
+- **fr**: Rosary: Compendium. Fatima prayer: Shrine of Fatima. Chaplet: soeurfaustine.fr (imprimatur Cracow 1998), diocese-sion.ch; closing prayer from paroissedethiviers.diocese24.fr. The closing prayer and "O Blood and Water" say "vous", the others "tu", as in the sources
+- **it**: Rosary: Compendium. Fatima prayer: dioceses of Trieste and Alessandria. Chaplet: suorfaustina.it, vaticannews.va. **Weak source**: opening prayer, preghiamo.org (a shorter form)
+- **de**: Rosary: Compendium. Fatima prayer: rosarycenter.org, two commas added. Chaplet: vaticannews.va, kath-kirche-kaernten.at, abtei-maria-frieden.de
+- **pt**: Rosary: Compendium, spelling updated to the current rules. Fatima prayer: Shrine of Fatima. Chaplet: closing prayer from the Mártires parish, Lisbon; the rest from Portuguese church pages
+- **pl**: Mysteries: misyjne.pl and parish lists. Closing prayer: diocese of Zamość-Lubaczów. Fatima prayer: Polish bishops' unified prayers. Chaplet: faustyna.pl, Polish bishops' unified prayers (2020), the Diary
+- **id**: Mysteries: Legio Maria Senatus Bejana Rohani, diocese of Surabaya, tirto.id. Fatima prayer: imankatolik.or.id. Chaplet: simo.kas.or.id, parokipik.org
+- **tl**: Mysteries: parish of San Sebastian; **Weak source**: Mysteries of Light, a blog. Fatima and closing prayers: rosarycenter.org (Dominicans); this older Fatima wording prays for the souls in purgatory. Chaplet: apostleshipofprayerstpiusx and the San Lázaro de Betania prayer guide (imprimatur Manila 1982)
+- **vi**: Mysteries: vaticannews.va. Fatima and closing prayers: diocese of Bùi Chu (gpbuichu.org), with the versicle of the app's Angelus. Chaplet: longchuathuongxot.vn (prayer book of 2024)
+- **nl**: Mysteries: Nationale Raad voor Liturgie. Closing prayer: sintfranciscusparochie.com, with the versicle of the app's Angelus. Chaplet: sintelisabethparochie.nl, kerknet.be
+- **hr**: Mysteries and Fatima prayer: dominikanci.hr, hkm.hr. Closing prayer: parish of Sts. Simon and Jude, Bokanjac (zupa-ssjta.hr). Chaplet: hkm.hr (imprimatur of the bishops' conference, 2014). **Weak source**: Chaplet closing prayer, krunica.com
+- **hu**: Rosary: Hungarian bishops' conference (katolikus.hu). Chaplet: isteniirgalmassag.hu, diocese of Pécs; "O Blood and Water" from kattima.hu
+- **cs**: Mysteries: kancional.cz (official hymnal). Fatima prayer: katolik.cz. Closing prayer: ruzence.cz, with the versicle of the app's Angelus. Chaplet: kmbm.cz (Sisters of Our Lady of Mercy)
+- **sk**: Mysteries and Fatima prayer: parish of Rajecké Teplice. Closing prayer: First Catholic Slovak Union (fcsu.com), "Amen" added. Chaplet: milosrdenstvo.sk (approved by the bishops' liturgical commission, 2009); "O Blood and Water" from the parish of Udavské. **Weak source**: Chaplet closing prayer, slovenskydohovorzarodinu.sk
+- **ro**: Rosary: ercis.ro (prayer book), Mysteries of Light from the parish Adormirea Maicii Domnului, Iași (amdis.ro). Chaplet: lumea.catholica.ro. Spelled with the comma-below letters
+- **sw**: Mysteries: salazetu.blogspot.com, same list on nenolafaraja.wordpress.com. Fatima prayer: vaticannews.va. Chaplet: near-identical on vaticannews.va and cccfvijana.blogspot.com. **Weak source**: Rosary closing prayer (mycatholic.life, a translation) with the versicle of the app's Angelus; Chaplet opening and closing (nenolafaraja.wordpress.com); "O Blood and Water" (scribd.com)
+- "Jesus, I trust in You" and the Chaplet's names: the sources above, jesustrust.info, and milosierdzieboze.pl for Latin
+- The Rosary's names are the ordinary ones used by the same sources
