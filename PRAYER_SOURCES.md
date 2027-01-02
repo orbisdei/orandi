@@ -145,7 +145,8 @@ A prayer missing in a language had no reliable published text; do not fill it in
 **Permission.** The Marian Fathers of the Immaculate Conception hold the copyright of the English and
 Spanish translations of the Divine Mercy Chaplet and require written permission for websites and apps
 (marian.org/house/copyright). Those two texts are therefore not in this public repository and must not go
-on the website.
+on the website. Their sources: vaticannews.va, thedivinemercy.org, usccb.org (English); vaticannews.va,
+ladivinamisericordia.org (Spanish).
 
 **Missing.** Chaplet opening prayer: la, de, pt, hr, hu, cs, sk, ro. "O Blood and Water": la. Closing prayer:
 la, de, hu, cs, ro. "Jesus, I trust in You": la. All four are optional parts of the Chaplet.
