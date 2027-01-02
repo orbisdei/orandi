@@ -20,6 +20,7 @@ const DEFAULTS = {
   fontSize: 19,
   topLang: 'la',
   bottomLang: 'en',
+  panes: 2,
   showVerseNumbers: false,
   highlightActive: true,
   prayerId: 'ourFather',
@@ -42,6 +43,7 @@ function initialState() {
   if (!PRAYERS.some((p) => p.id === out.prayerId)) out.prayerId = DEFAULTS.prayerId;
   if (!['all', 'mass'].includes(out.mode)) out.mode = 'all';
   if (!['auto', 'portrait', 'landscape'].includes(out.rotation)) out.rotation = 'auto';
+  if (![1, 2].includes(out.panes)) out.panes = 2;
   out.fontSize = Math.min(30, Math.max(13, out.fontSize));
   return out;
 }
