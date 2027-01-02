@@ -8,7 +8,16 @@ const out = 'www';
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
+// Personal test builds only: ORANDI_PRIVATE_TEXTS=/path/to/file.js adds texts that must not be published.
+const privateTexts = process.env.ORANDI_PRIVATE_TEXTS;
+const plugins = privateTexts ? [{
+  name: 'private-texts',
+  setup(b) { b.onResolve({ filter: /\/private-texts\.js$/ }, () => ({ path: path.resolve(privateTexts) })); },
+}] : [];
+if (privateTexts) console.log('PRIVATE BUILD: do not publish www/');
+
 await build({
+  plugins,
   entryPoints: { app: 'src/main.jsx' },
   outdir: out,
   bundle: true,

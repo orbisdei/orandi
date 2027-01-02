@@ -554,7 +554,7 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
         </div>
 
         {inGuide ? (
-          <GuideView t={t} guide={guide} nameLang={tLang} isLandscape={isLandscape}
+          <GuideView t={t} guide={guide} nameLang={tLang} langs={[state.topLang, subLang(state)].filter(Boolean)} isLandscape={isLandscape}
             onStep={(step) => set({ guide: { ...guide, step } })}
             onFinish={() => set({ guide: { ...guide, step: 0 } })}
             renderText={(stepPrayer, onNext, onPrev) => (

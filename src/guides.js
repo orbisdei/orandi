@@ -1,8 +1,9 @@
 // Step-by-step prayers on the beads: the Rosary and the Divine Mercy Chaplet.
 // This file holds the order of the steps and where each bead is drawn. It holds no prayer text:
 // the prayers come from PRAYERS and from src/guided-texts.js (sources in PRAYER_SOURCES.md).
-import { prayerById } from './languages.js';
+import { prayerById, hasLang } from './languages.js';
 import { GUIDED_TEXTS, GUIDED_TITLES, MYSTERIES } from './guided-texts.js';
+import PRIVATE_TEXTS from './private-texts.js';
 
 export const MYSTERY_SETS = ['joyful', 'luminous', 'sorrowful', 'glorious'];
 export const GUIDE_IDS = ['rosary', 'chaplet'];
@@ -43,7 +44,7 @@ const cache = new Map();
 function guidedPrayer(id) {
   const key = 'guided:' + id;
   if (cache.has(key)) return cache.get(key);
-  const byLang = GUIDED_TEXTS[id];
+  const byLang = (GUIDED_TEXTS[id] || PRIVATE_TEXTS[id]) && { ...GUIDED_TEXTS[id], ...PRIVATE_TEXTS[id] };
   let prayer = null;
   if (byLang) {
     const base = byLang.en || byLang.la || Object.values(byLang)[0];
@@ -136,6 +137,9 @@ function chapletSteps() {
   add('cross', 'guided', 'signOfCross');
   return s;
 }
+
+// An optional prayer is passed over when none of the languages on screen has it.
+export const isShown = (step, langs) => !step.optional || langs.some((c) => hasLang(prayerForStep(step), c));
 
 const stepCache = new Map();
 // Steps whose text does not exist in any language are left out.

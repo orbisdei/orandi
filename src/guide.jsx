@@ -1,6 +1,6 @@
 // The guided screen: a picture of the beads, the prayer of the current bead, and Continue.
 import React from 'react';
-import { beadLayout, buildSteps, prayerForStep, stepName } from './guides.js';
+import { beadLayout, buildSteps, isShown, prayerForStep, stepName } from './guides.js';
 
 const CINZEL = 'Cinzel, serif';
 const btnReset = { border:'none', background:'none', cursor:'pointer', padding:0, margin:0, font:'inherit', color:'inherit' };
@@ -76,13 +76,18 @@ export function Beads({ t, steps, index, lying }) {
 // GUIDED VIEW
 // ═══════════════════════════════════════════════════════
 // renderText(prayer, onNext, onPrev) draws the prayer in the chosen language or languages.
-export function GuideView({ t, guide, nameLang, isLandscape, onStep, onFinish, renderText }) {
-  const steps = buildSteps(guide.id, guide.set);
-  const index = Math.min(Math.max(0, guide.step), steps.length - 1);
+export function GuideView({ t, guide, nameLang, langs, isLandscape, onStep, onFinish, renderText }) {
+  // guide.step counts all steps, so the place is kept when a change of language hides or shows one.
+  const all = buildSteps(guide.id, guide.set);
+  const steps = all.filter((s) => isShown(s, langs));
+  const at = Math.min(Math.max(0, guide.step), all.length - 1);
+  const found = steps.findIndex((s) => all.indexOf(s) >= at);
+  const index = found < 0 ? steps.length - 1 : found;
+  const goTo = (i) => onStep(all.indexOf(steps[i]));
   const step = steps[index];
   const isLast = index === steps.length - 1;
-  const advance = () => { if (!isLast) onStep(index + 1); };
-  const back = () => { if (index > 0) onStep(index - 1); };
+  const advance = () => { if (!isLast) goTo(index + 1); };
+  const back = () => { if (index > 0) goTo(index - 1); };
 
   const name = stepName(step, nameLang);
   const count = step.of ? ` ${step.n} of ${step.of}` : '';
