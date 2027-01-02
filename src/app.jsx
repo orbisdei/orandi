@@ -557,8 +557,8 @@ export function PrayerApp({ state, set, isLandscape, canLockRotation, overlay, s
           <GuideView t={t} guide={guide} nameLang={tLang} langs={[state.topLang, subLang(state)].filter(Boolean)} isLandscape={isLandscape}
             onStep={(step) => set({ guide: { ...guide, step } })}
             onFinish={() => set({ guide: { ...guide, step: 0 } })}
-            renderText={(stepPrayer, onNext, onPrev) => (
-              <SplitPrayerView t={t} prayer={stepPrayer} state={state} isLandscape={isLandscape} next={null} onNext={onNext} onPrev={onPrev} />
+            renderText={(stepPrayer, onNext, onPrev, only) => (
+              <SplitPrayerView t={t} prayer={stepPrayer} state={only ? { ...state, panes: 1, topLang: only } : state} isLandscape={isLandscape} next={null} onNext={onNext} onPrev={onPrev} />
             )} />
         ) : (
           <SplitPrayerView t={t} prayer={prayer} state={state} isLandscape={isLandscape}

@@ -3,7 +3,7 @@
 // the prayers come from PRAYERS and from src/guided-texts.js (sources in PRAYER_SOURCES.md).
 import { prayerById, hasLang } from './languages.js';
 import { GUIDED_TEXTS, GUIDED_TITLES, MYSTERIES } from './guided-texts.js';
-import PRIVATE_TEXTS from './private-texts.js';
+import { PRIVATE_GUIDED_TEXTS as PRIVATE_TEXTS } from './private-texts.js';
 
 export const MYSTERY_SETS = ['joyful', 'luminous', 'sorrowful', 'glorious'];
 export const GUIDE_IDS = ['rosary', 'chaplet'];
@@ -14,12 +14,13 @@ export const SET_LABELS = {
   joyful: 'Joyful Mysteries', luminous: 'Luminous Mysteries',
   sorrowful: 'Sorrowful Mysteries', glorious: 'Glorious Mysteries',
 };
+// Plain labels, not quotations: the English Chaplet may not be published (see guided-texts.js).
 const TEXT_LABELS = {
   signOfCross: 'Sign of the Cross',
   chapletOpening: 'Opening prayer',
-  chapletBlood: 'O Blood and Water',
-  chapletLarge: 'Eternal Father',
-  chapletSmall: 'For the sake of His sorrowful Passion',
+  chapletBlood: 'Blood and Water',
+  chapletLarge: 'Large bead',
+  chapletSmall: 'Small bead',
   chapletHolyGod: 'Holy God',
   chapletClosing: 'Closing prayer',
   chapletTrust: 'Jesus, I trust in You',

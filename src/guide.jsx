@@ -1,6 +1,7 @@
 // The guided screen: a picture of the beads, the prayer of the current bead, and Continue.
 import React from 'react';
 import { beadLayout, buildSteps, isShown, prayerForStep, stepName } from './guides.js';
+import { LANGS, hasLang } from './languages.js';
 
 const CINZEL = 'Cinzel, serif';
 const btnReset = { border:'none', background:'none', cursor:'pointer', padding:0, margin:0, font:'inherit', color:'inherit' };
@@ -75,7 +76,7 @@ export function Beads({ t, steps, index, lying }) {
 // ═══════════════════════════════════════════════════════
 // GUIDED VIEW
 // ═══════════════════════════════════════════════════════
-// renderText(prayer, onNext, onPrev) draws the prayer in the chosen language or languages.
+// renderText(prayer, onNext, onPrev, only) draws the prayer in the chosen languages, or in `only`.
 export function GuideView({ t, guide, nameLang, langs, isLandscape, onStep, onFinish, renderText }) {
   // guide.step counts all steps, so the place is kept when a change of language hides or shows one.
   const all = buildSteps(guide.id, guide.set);
@@ -86,6 +87,9 @@ export function GuideView({ t, guide, nameLang, langs, isLandscape, onStep, onFi
   const goTo = (i) => onStep(all.indexOf(steps[i]));
   const step = steps[index];
   const isLast = index === steps.length - 1;
+  // A prayer that only one of the two languages has is shown once, in that language, not twice.
+  const prayer = prayerForStep(step);
+  const lacking = langs.filter((c) => !hasLang(prayer, c));
   const advance = () => { if (!isLast) goTo(index + 1); };
   const back = () => { if (index > 0) goTo(index - 1); };
 
@@ -97,7 +101,7 @@ export function GuideView({ t, guide, nameLang, langs, isLandscape, onStep, onFi
         {name}<span style={{ color:t.accent, whiteSpace:'nowrap' }}>{count}</span>
       </div>
       <div style={{ fontSize:10, letterSpacing:1.4, textTransform:'uppercase', color:t.textMuted, marginTop:2 }}>
-        {[step.part, step.optional ? 'Optional' : null, `Step ${index + 1} of ${steps.length}`].filter(Boolean).join(' · ')}
+        {[step.part, step.optional ? 'Optional' : null, lacking.length === 1 && langs.length === 2 ? `No ${LANGS[lacking[0]].en} text yet` : null, `Step ${index + 1} of ${steps.length}`].filter(Boolean).join(' · ')}
       </div>
     </div>
   );
@@ -115,7 +119,7 @@ export function GuideView({ t, guide, nameLang, langs, isLandscape, onStep, onFi
     </div>
   );
 
-  const text = renderText(prayerForStep(step), advance, back);
+  const text = renderText(prayer, advance, back, lacking.length === 1 && langs.length === 2 ? langs.find((c) => !lacking.includes(c)) : null);
 
   if (isLandscape) {
     return (
