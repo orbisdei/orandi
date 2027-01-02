@@ -14,21 +14,21 @@ export const THEMES = {
     divider:'#C8A96E', text:'#2C1810', textMuted:'#7A5C44', accent:'#B8943F',
     paneA:'#F5ECD7', paneB:'#EDE0C4',
     rowHover:'rgba(184,148,63,0.1)', rowBorder:'rgba(184,148,63,0.3)',
-    barBg:'#E8D5B0', shadow:'rgba(92,26,46,0.18)', headingBg:'#5C1A2E', headingText:'#F5ECD7', inputBg:'rgba(0,0,0,0.06)',
+    barBg:'#E8D5B0', shadow:'rgba(92,26,46,0.18)', headingMark:'#5C1A2E', headingBg:'#5C1A2E', headingText:'#F5ECD7', inputBg:'rgba(0,0,0,0.06)',
   },
   dark: {
     appBg:'#12121C', headerBg:'#1A1428', headerText:'#E8D9C0', headerDark:true,
     divider:'#6B5030', text:'#E8D9C0', textMuted:'#A294C0', accent:'#C9A84C',
     paneA:'#12121C', paneB:'#0F0F18',
     rowHover:'rgba(201,168,76,0.09)', rowBorder:'rgba(201,168,76,0.18)',
-    barBg:'#1A1428', shadow:'rgba(0,0,0,0.5)', headingBg:'#3A2F5C', headingText:'#EAD08A', inputBg:'rgba(255,255,255,0.08)',
+    barBg:'#1A1428', shadow:'rgba(0,0,0,0.5)', headingMark:'#EAD08A', headingBg:'#3A2F5C', headingText:'#EAD08A', inputBg:'rgba(255,255,255,0.08)',
   },
   light: {
     appBg:'#FFFFFF', headerBg:'#FAFAFA', headerText:'#2C1810', headerDark:false,
     divider:'#D4B896', text:'#1A1008', textMuted:'#75603F', accent:'#7A3B1E',
     paneA:'#FFFFFF', paneB:'#FAF7F3',
     rowHover:'rgba(122,59,30,0.05)', rowBorder:'rgba(212,184,150,0.55)',
-    barBg:'#F5F0E8', shadow:'rgba(44,24,16,0.1)', headingBg:'#7A3B1E', headingText:'#FFFFFF', inputBg:'rgba(0,0,0,0.05)',
+    barBg:'#F5F0E8', shadow:'rgba(44,24,16,0.1)', headingMark:'#7A3B1E', headingBg:'#7A3B1E', headingText:'#FFFFFF', inputBg:'rgba(0,0,0,0.05)',
   },
 };
 
@@ -147,7 +147,7 @@ function PrayerSheet({ t, state, onPick, onGuide, onClose }) {
     const main = guideId === 'rosary' ? setTitle(setId, tLang) : guideTitle(guideId, tLang);
     const second = subLang(state);
     const other = second ? (guideId === 'rosary' ? setTitle(setId, second) : guideTitle(guideId, second)) : null;
-    const sub = [other && other !== main ? other : null, guideId === 'rosary' && setId === today ? "Today's mysteries" : null].filter(Boolean).join(' · ');
+    const sub = other && other !== main ? other : null;
     return (
       <button key={guideId + (setId || '')} onClick={() => onGuide(guideId, setId || state.guide.set)} style={{
         ...btnReset, width:'100%', minHeight:52, padding:'7px 20px', textAlign:'left', display:'flex', alignItems:'center', gap:14,
@@ -157,6 +157,9 @@ function PrayerSheet({ t, state, onPick, onGuide, onClose }) {
           <span style={{ display:'block', fontFamily: LANGS[tLang].plainTitles ? GARAMOND : CINZEL, fontSize: LANGS[tLang].plainTitles ? 18 : 16, color:t.text, fontWeight:600 }}>{main}</span>
           {sub && <span style={{ display:'block', fontFamily:GARAMOND, fontSize:16, color:t.textMuted, fontStyle:'italic', marginTop:1 }}>{sub}</span>}
         </span>
+        {guideId === 'rosary' && setId === today && (
+          <span style={{ fontFamily:CINZEL, fontSize:13, fontWeight:600, color:t.headingMark, flexShrink:0 }}>Today</span>
+        )}
         {isCur && <span style={{ color:t.accent, fontSize:17 }}>✓</span>}
       </button>
     );

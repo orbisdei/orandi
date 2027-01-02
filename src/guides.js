@@ -28,9 +28,7 @@ const TEXT_LABELS = {
   rosaryClosing: 'Closing prayer',
 };
 
-// Sunday and Wednesday glorious, Monday and Saturday joyful, Tuesday and Friday sorrowful, Thursday luminous.
-const BY_WEEKDAY = ['glorious', 'joyful', 'sorrowful', 'glorious', 'luminous', 'sorrowful', 'joyful'];
-export const todaysSet = (date = new Date()) => BY_WEEKDAY[date.getDay()];
+export { todaysSet } from './rosary-day.js';
 
 export const guideTitle = (guideId, code) =>
   (GUIDED_TITLES[guideId] && (GUIDED_TITLES[guideId][code] || GUIDED_TITLES[guideId].en)) || GUIDE_LABELS[guideId];

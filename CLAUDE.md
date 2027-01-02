@@ -15,6 +15,7 @@ orandi/
 │   ├── app.jsx           # UI: top bar, two synced panes, prayer / language sheets, settings
 │   ├── guide.jsx         # Guided Rosary and Divine Mercy Chaplet: bead picture, Continue
 │   ├── guides.js         # Their steps and where each bead is drawn (no prayer text)
+│   ├── rosary-day.js     # Which mysteries belong to today (Sundays change in Advent and Lent)
 │   ├── guided-texts.js   # Their prayer texts and mysteries
 │   ├── private-texts.js  # Empty here; see "Texts that may not be published"
 │   ├── languages.js      # Merges src/lang/*.js into the prayer data; flag images
