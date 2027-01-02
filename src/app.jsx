@@ -14,21 +14,21 @@ export const THEMES = {
     divider:'#C8A96E', text:'#2C1810', textMuted:'#7A5C44', accent:'#B8943F',
     paneA:'#F5ECD7', paneB:'#EDE0C4',
     rowHover:'rgba(184,148,63,0.1)', rowBorder:'rgba(184,148,63,0.3)',
-    barBg:'#E8D5B0', shadow:'rgba(92,26,46,0.18)', inputBg:'rgba(0,0,0,0.06)',
+    barBg:'#E8D5B0', shadow:'rgba(92,26,46,0.18)', headingBg:'#5C1A2E', headingText:'#F5ECD7', inputBg:'rgba(0,0,0,0.06)',
   },
   dark: {
     appBg:'#12121C', headerBg:'#1A1428', headerText:'#E8D9C0', headerDark:true,
     divider:'#6B5030', text:'#E8D9C0', textMuted:'#A294C0', accent:'#C9A84C',
     paneA:'#12121C', paneB:'#0F0F18',
     rowHover:'rgba(201,168,76,0.09)', rowBorder:'rgba(201,168,76,0.18)',
-    barBg:'#1A1428', shadow:'rgba(0,0,0,0.5)', inputBg:'rgba(255,255,255,0.08)',
+    barBg:'#1A1428', shadow:'rgba(0,0,0,0.5)', headingBg:'#3A2F5C', headingText:'#EAD08A', inputBg:'rgba(255,255,255,0.08)',
   },
   light: {
     appBg:'#FFFFFF', headerBg:'#FAFAFA', headerText:'#2C1810', headerDark:false,
     divider:'#D4B896', text:'#1A1008', textMuted:'#75603F', accent:'#7A3B1E',
     paneA:'#FFFFFF', paneB:'#FAF7F3',
     rowHover:'rgba(122,59,30,0.05)', rowBorder:'rgba(212,184,150,0.55)',
-    barBg:'#F5F0E8', shadow:'rgba(44,24,16,0.1)', inputBg:'rgba(0,0,0,0.05)',
+    barBg:'#F5F0E8', shadow:'rgba(44,24,16,0.1)', headingBg:'#7A3B1E', headingText:'#FFFFFF', inputBg:'rgba(0,0,0,0.05)',
   },
 };
 
@@ -107,9 +107,10 @@ function Sheet({ t, title, onClose, children, header }) {
   );
 }
 
+// Headings in the lists are solid bars, so they cannot be taken for one of the items.
 const sectionLabel = (t) => ({
-  fontFamily:CINZEL, fontSize:13, fontWeight:600, letterSpacing:1.5, textTransform:'uppercase', color:t.text,
-  padding:'16px 20px 6px',
+  fontFamily:CINZEL, fontSize:13, fontWeight:600, letterSpacing:1.5, textTransform:'uppercase',
+  background:t.headingBg, color:t.headingText, padding:'7px 20px',
 });
 
 // ═══════════════════════════════════════════════════════
@@ -171,7 +172,7 @@ function PrayerSheet({ t, state, onPick, onGuide, onClose }) {
 
   const tabBtn = (id, label) => (
     <button onClick={() => setTab(id)} aria-pressed={tab === id} style={{
-      ...btnReset, flex:1, minHeight:40, borderRadius:20, fontFamily:CINZEL, fontSize:12, letterSpacing:.2, whiteSpace:'nowrap', padding:'0 2px',
+      ...btnReset, flex:'1 1 auto', minHeight:40, borderRadius:20, fontFamily:CINZEL, fontSize:12, lineHeight:1.15, letterSpacing:.2, padding:'0 6px',
       background: tab === id ? t.accent : 'transparent', color: tab === id ? t.appBg : t.text, fontWeight:600,
     }}>{label}</button>
   );
@@ -181,12 +182,12 @@ function PrayerSheet({ t, state, onPick, onGuide, onClose }) {
       <div style={{ display:'flex', gap:4, margin:'8px 16px 6px', padding:3, borderRadius:23, background:t.inputBg, flexShrink:0 }}>
         {tabBtn('all', 'All Prayers')}
         {tabBtn('mass', 'Order of Mass')}
-        {tabBtn('guide', 'Rosary')}
+        {tabBtn('guide', 'Rosary &\u00A0Chaplet')}
       </div>
     }>
       {tab === 'guide' ? (
         <>
-          <div style={{ fontFamily:GARAMOND, fontSize:16, color:t.textMuted, fontStyle:'italic', padding:'8px 20px 2px' }}>
+          <div style={{ fontFamily:GARAMOND, fontSize:16, color:t.textMuted, fontStyle:'italic', padding:'8px 20px 12px' }}>
             One bead at a time. A picture of the beads shows where you are; tap Continue after each prayer.
           </div>
           {guideRows}
